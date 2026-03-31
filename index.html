@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Drone Networking System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0a0a0a;
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: gold;
+        }
+
+        hr {
+            border: 1px solid gold;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        select, input, button {
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            background: gold;
+            cursor: pointer;
+        }
+
+        .card {
+            background: #1a1a1a;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 10px;
+        }
+
+      .map {
+    width: 100%;
+    height: 400px;
+    position: relative;
+    background: url('Capture.PNG');
+    background-size: cover;
+    background-position: center;
+}
+
+    .drone {
+    width: 30px;
+    height: 30px;
+    background-color: red;
+    border-radius: 50%;
+    position: absolute;
+    border: 2px solid white;
+
+}
+        
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🚁 Drone Networking System</h1>
+    <hr>
+
+    <!-- REGION SELECT -->
+    <div class="card">
+        <h3>Select Region</h3>
+        <select id="region">
+            <option>Chennai</option>
+            <option>Mumbai</option>
+            <option>Delhi</option>
+        </select>
+        <button onclick="searchRegion()">Search</button>
+    </div>
+
+    <!-- DRONE STATS -->
+    <div class="card">
+        <h3>Drone Status</h3>
+        <p>Connected: <span id="connected">0</span></p>
+        <p>Active: <span id="active">0</span></p>
+        <p>Available: <span id="available">0</span></p>
+    </div>
+
+    <!-- MAP -->
+    <div class="card">
+        <h3>Drone Map</h3>
+        <div class="map" id="map"></div>
+        <p>🔴 Red dots = Active drones</p>
+        <p>🟡 (future) = Need coverage</p>
+    </div>
+
+    <!-- AI REQUEST -->
+    <div class="card">
+        <h3>AI Coverage Requests</h3>
+        <ul id="requests">
+            <li>No requests yet</li>
+        </ul>
+    </div>
+
+    <!-- SEARCH DRONE -->
+    <div class="card">
+        <h3>Search Drone</h3>
+        <input type="text" id="droneId" placeholder="Enter Drone Number">
+        <button onclick="searchDrone()">Search</button>
+
+        <p id="droneDetails"></p>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
